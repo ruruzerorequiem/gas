@@ -23,7 +23,6 @@
 8. [Módulo de Pasarela de Pago Banco Estado (Webpay / BE Pass)](#8-módulo-de-pasarela-de-pago-banco-estado-webpay--be-pass)
 9. [Guía de Acceso al Servidor EC2 desde PowerShell y Comandos de Administración](#9-guía-de-acceso-al-servidor-ec2-desde-powershell-y-comandos-de-administración)
 10. [Guía Paso a Paso para Inspeccionar MySQL en la Consola Real](#10-guía-paso-a-paso-para-inspeccionar-mysql-en-la-consola-real)
-11. [Preguntas Clave del Profesor y Cómo Defender la Evaluación](#11-preguntas-clave-del-profesor-y-cómo-defender-la-evaluación)
 
 ---
 
@@ -321,7 +320,7 @@ Para que cualquiera de los integrantes del grupo pueda ingresar al servidor en v
 
 ## 10. Guía Paso a Paso para Inspeccionar MySQL en la Consola Real
 
-Para demostrarle al profesor en plena evaluación que los datos están grabados en MySQL:
+Para verificar la persistencia de datos en las bases de datos relacionales de MySQL:
 
 1. Conectarse a la máquina por SSH (paso 9).
 2. Entrar a la consola administrativa de MySQL:
@@ -352,19 +351,3 @@ Para demostrarle al profesor en plena evaluación que los datos están grabados 
    ```sql
    exit;
    ```
-
----
-
-## 11. Preguntas Clave del Profesor y Cómo Defender la Evaluación
-
-### P1: *"¿Por qué implementaron tres microservicios en lugar de un monolito?"*
-- **Respuesta:** *"Profesor, se aplicó el principio de responsabilidad única y desacoplamiento de dominios. El microservicio de usuarios maneja la seguridad y JWT; el de productos gestiona el catálogo y el stock; y el de pedidos procesa la logística de compra y pagos. Cada uno tiene su propio ciclo de vida y su propia base de datos (Database-per-Service). Si la base de pedidos se sobrecarga, el catálogo de productos y el login de usuarios continúan operando con normalidad."*
-
-### P2: *"¿Cómo se comunican los microservicios entre sí si están separados?"*
-- **Respuesta:** *"Se comunican a través de llamadas HTTP REST utilizando `RestTemplate` con inyección de cabeceras de autorización Bearer Token. Por ejemplo, cuando una operadora o repartidor marca un pedido como `ENTREGADO` en el microservicio 8083, este invoca automáticamente al endpoint `/api/productos/{id}/descontar` del microservicio 8082 para rebajar el stock en inventario de forma síncrona y atómica."*
-
-### P3: *"¿Dónde se almacenan las contraseñas y cómo están protegidas?"*
-- **Respuesta:** *"Están almacenadas en la tabla `usuarios` de la base de datos `gas_usuarios_db` en MySQL. No existe ninguna contraseña en texto claro. Se utiliza el algoritmo `BCryptPasswordEncoder` de Spring Security con una sal (salt) generada aleatoriamente por cada usuario. Ni siquiera el administrador con acceso root a MySQL puede conocer la clave del cliente."*
-
-### P4: *"¿Cómo opera la simulación del pago de Banco Estado?"*
-- **Respuesta:** *"La interfaz simula de forma exacta el Botón de Pago Banco Estado WebPay con flujo en dos etapas: primero valida el RUT y la clave bancaria de 4 dígitos, y luego exige el segundo factor de autenticación digital BE Pass de 6 dígitos. Una vez validado en el frontend, se envía `pagoRegistrado: true` en el payload JSON hacia el microservicio de pedidos, quedando asentado en la columna `pago_registrado` de MySQL con valor 1. El pedido pasa directo a despacho como saldado."*

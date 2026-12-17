@@ -4,9 +4,9 @@
 
 ---
 
-## 📌 Guía Rápida para el Alumno / Expositor
+## 📌 Introducción
 
-Este documento explica de forma clara y sin tecnicismos excesivos **cómo usar cada pantalla del sistema web**, cómo mostrarle las funcionalidades al profesor, qué botones presionar y qué credenciales utilizar.
+Este documento describe de forma clara **cómo operar cada pantalla del sistema web**, detallando los flujos de compra para clientes, la gestión logística para operadoras y administradores, y las credenciales de acceso habilitadas.
 
 ---
 
@@ -109,20 +109,20 @@ En esta pestaña, el Administrador puede gestionar todo el inventario:
 
 ---
 
-## 4. Demostraciones Clave para Presentar al Profesor
+## 4. Verificación de Seguridad, Persistencia y APIs
 
-### Demostración 1: Demostrar la Seguridad por Roles (RBAC)
-1. Cierra sesión y entra como **Cliente** (`cliente@gmail.com`).
-2. Intenta ingresar a la URL del panel: `http://98.91.220.69/admin`.
-3. Muestra la pantalla bloqueada con el aviso de seguridad:
+### 4.1 Verificación de Seguridad por Roles (RBAC)
+1. Cierra sesión e ingresa como **Cliente** (`cliente@gmail.com`).
+2. Intenta acceder a la URL del panel administrativo: `http://98.91.220.69/admin`.
+3. El sistema bloqueará el acceso mostrando el aviso de seguridad:
    *`⛔ Acceso Restringido: Esta vista requiere permisos de Administrador u Operadora. Tu rol actual es: ROLE_CLIENTE`*.
 
-### Demostración 2: Demostrar que los Datos están en MySQL Real
-1. Abre PowerShell y conéctate por SSH:
+### 4.2 Verificación de Persistencia en MySQL
+1. Abre PowerShell y conéctate por SSH al servidor:
    ```powershell
    ssh -i "C:\Users\rodri\Downloads\gas-produccion.pem" ubuntu@98.91.220.69
    ```
-2. Entra a MySQL:
+2. Ingresa a la consola de MySQL:
    ```bash
    sudo mysql -u root
    ```
@@ -131,9 +131,8 @@ En esta pestaña, el Administrador puede gestionar todo el inventario:
    USE gas_pedidos_db;
    SELECT id, cliente_nombre, producto_nombre, total_pagar, estado, pago_registrado FROM pedidos ORDER BY id DESC LIMIT 3;
    ```
-4. El profesor verá el pedido que acabas de hacer reflejado en la base de datos con `pago_registrado = 1`.
+4. Los pedidos realizados desde la interfaz web se reflejan de inmediato en la base de datos con `pago_registrado = 1` cuando fueron pagados vía Banco Estado.
 
-### Demostración 3: Demostrar la Interacción de Swagger UI
-1. Abre en otra pestaña del navegador: [http://98.91.220.69:8082/swagger-ui.html](http://98.91.220.69:8082/swagger-ui.html).
-2. Despliega el endpoint `GET /api/productos` y haz clic en **"Try it out"** -> **"Execute"**.
-3. Muéstrale al profesor cómo el backend responde con el JSON de los cilindros en tiempo real.
+### 4.3 Verificación de Endpoints en Swagger UI
+1. Abre en el navegador: [http://98.91.220.69:8082/swagger-ui.html](http://98.91.220.69:8082/swagger-ui.html).
+2. Despliega el endpoint `GET /api/productos` y haz clic en **"Try it out"** -> **"Execute"** para obtener la respuesta JSON en tiempo real.

@@ -90,25 +90,23 @@ Cada microservicio posee su base de datos propia e independiente en el motor MyS
 
 ---
 
-## 🏦 Cómo Explicar el Módulo de "Banco Estado" al Profesor
-
-Si el profesor pregunta si la pasarela de Banco Estado es real o cómo funciona:
+## 🏦 Módulo de Pasarela de Pago (Banco Estado)
 
 1. **Flujo de Usuario (Frontend):**
    - En el carrito de compras, el cliente ingresa su dirección en Chillán y selecciona **"Banco Estado (Transferencia / BE Pass)"**.
-   - Se abre un modal institucional diseñado bajo la identidad corporativa oficial de Banco Estado.
+   - Se abre un modal institucional diseñado bajo la identidad corporativa de Banco Estado.
    - **Paso 1:** Solicita el RUT titular y la clave de internet de 4 dígitos.
    - **Paso 2:** Simula el desafío de segundo factor de seguridad **BE Pass** (clave de 6 dígitos que emite la App móvil del banco, con clave de prueba sugerida `123456`).
 2. **Impacto en Base de Datos y Backend:**
    - Al hacer clic en **"Autorizar Pago"**, el frontend despacha el pedido al backend (`POST /api/pedidos`) enviando explícitamente `pagoRegistrado: true`.
    - El microservicio de pedidos almacena la orden en MySQL con `pago_registrado = 1` y estado `PENDIENTE` (listo para despacho).
    - En el Dashboard de la Operadora y Administrador, el pedido figura inmediatamente con la etiqueta verde **`Pagado (Banco Estado)`**, evitando que el repartidor cobre nuevamente en efectivo.
-3. **Respuesta sugerida para la defensa:**
-   - *"Profesor, la arquitectura simula de forma fidedigna la pasarela Botón de Pago Banco Estado bajo estándar REST y doble factor BE Pass. Valida el formato del RUT chileno, procesa la transacción de débito cuenta RUT y registra el pago confirmado directamente en el microservicio de pedidos en MySQL sin intermediarios no certificados."*
 
 ---
 
 ## 📚 Documentos de Consulta en el Repositorio
 
+- **`DOCUMENTO_ERS.md`**: Especificación de Requerimientos de Software (alcance, roles, requerimientos funcionales y no funcionales).
 - **`DOCUMENTO_INTEGRACION.md`**: Informe técnico de arquitectura, diagrama de bloques, configuración de proxy Nginx, especificación de los 3 microservicios, seguridad JWT y matriz completa de endpoints REST.
-- **`MANUAL_USUARIO.md`**: Guía paso a paso para el usuario final y operadores, explicación de pantallas, modales personalizados, roles y pruebas en vivo para la presentación.
+- **`DOCUMENTO_TESTING.md`**: Cobertura y evidencia de ejecución de las pruebas unitarias frontend con Jasmine y Karma.
+- **`MANUAL_USUARIO.md`**: Guía paso a paso para el usuario final y operadores, explicación de pantallas, modales personalizados y roles.
